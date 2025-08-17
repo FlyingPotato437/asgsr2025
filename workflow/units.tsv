@@ -1,0 +1,13 @@
+sample_id	condition	group	R1	R2
+GLDS608_Flight_01	Flight	Microgravity	data/raw/GLDS-608/GLDS608_Flight_01_1.fastq.gz	data/raw/GLDS-608/GLDS608_Flight_01_2.fastq.gz
+GLDS608_Flight_02	Flight	Microgravity	data/raw/GLDS-608/GLDS608_Flight_02_1.fastq.gz	data/raw/GLDS-608/GLDS608_Flight_02_2.fastq.gz
+GLDS608_Flight_03	Flight	Microgravity	data/raw/GLDS-608/GLDS608_Flight_03_1.fastq.gz	data/raw/GLDS-608/GLDS608_Flight_03_2.fastq.gz
+GLDS608_Flight_04	Flight	Microgravity	data/raw/GLDS-608/GLDS608_Flight_04_1.fastq.gz	data/raw/GLDS-608/GLDS608_Flight_04_2.fastq.gz
+GLDS608_Flight_05	Flight	Microgravity	data/raw/GLDS-608/GLDS608_Flight_05_1.fastq.gz	data/raw/GLDS-608/GLDS608_Flight_05_2.fastq.gz
+GLDS608_Flight_06	Flight	Microgravity	data/raw/GLDS-608/GLDS608_Flight_06_1.fastq.gz	data/raw/GLDS-608/GLDS608_Flight_06_2.fastq.gz
+GLDS608_Ground_01	Ground	Control	data/raw/GLDS-608/GLDS608_Ground_01_1.fastq.gz	data/raw/GLDS-608/GLDS608_Ground_01_2.fastq.gz
+GLDS608_Ground_02	Ground	Control	data/raw/GLDS-608/GLDS608_Ground_02_1.fastq.gz	data/raw/GLDS-608/GLDS608_Ground_02_2.fastq.gz
+GLDS608_Ground_03	Ground	Control	data/raw/GLDS-608/GLDS608_Ground_03_1.fastq.gz	data/raw/GLDS-608/GLDS608_Ground_03_2.fastq.gz
+GLDS608_Ground_04	Ground	Control	data/raw/GLDS-608/GLDS608_Ground_04_1.fastq.gz	data/raw/GLDS-608/GLDS608_Ground_04_2.fastq.gz
+GLDS608_Ground_05	Ground	Control	data/raw/GLDS-608/GLDS608_Ground_05_1.fastq.gz	data/raw/GLDS-608/GLDS608_Ground_05_2.fastq.gz
+GLDS608_Ground_06	Ground	Control	data/raw/GLDS-608/GLDS608_Ground_06_1.fastq.gz	data/raw/GLDS-608/GLDS608_Ground_06_2.fastq.gz

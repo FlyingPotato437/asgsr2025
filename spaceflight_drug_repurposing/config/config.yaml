@@ -1,0 +1,52 @@
+# Configuration for Spaceflight Drug Repurposing Pipeline
+
+# GeneLab Data
+genelab:
+  dataset_id: "GLDS-608"
+  osd_id: "OSD-635"
+  api_url: "https://genelab-data.ndc.nasa.gov/genelab/data"
+  
+# Data Paths
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  results: "data/results"
+  figures: "data/results/figures"
+  
+# RNA-Seq Processing Parameters
+rnaseq:
+  min_counts: 10
+  padj_threshold: 0.05
+  log2fc_threshold: 1.0
+  
+# STAR Aligner Parameters
+star:
+  threads: 8
+  genome_dir: "data/reference/star_index"
+  
+# Salmon Parameters
+salmon:
+  index: "data/reference/salmon_index"
+  bootstrap_samples: 100
+  
+# Drug Repurposing Parameters
+drug_repurposing:
+  cmap_threshold: -0.75  # Negative correlation for reversal
+  min_connectivity_score: 90
+  max_drugs_to_evaluate: 100
+  
+# Network Analysis
+network:
+  string_confidence: 0.7
+  hub_threshold: 10  # Minimum degree for hub nodes
+  
+# API Keys (set as environment variables)
+api_keys:
+  chembl_key: "${CHEMBL_API_KEY}"
+  pubchem_key: "${PUBCHEM_API_KEY}"
+  
+# Visualization
+visualization:
+  dpi: 300
+  figure_format: "png"
+  color_palette: "husl"

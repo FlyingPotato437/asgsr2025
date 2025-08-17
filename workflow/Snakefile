@@ -1,0 +1,554 @@
+# Snakemake Pipeline for Spaceflight Drug Repurposing
+# GLDS-608 / OSD-635 Analysis
+configfile: "workflow/config.yaml"
+
+import os
+import pandas as pd
+from pathlib import Path
+
+# Load sample information
+if os.path.exists("workflow/units.tsv"):
+    units = pd.read_csv("workflow/units.tsv", sep="\t", dtype=str)
+    SAMPLES = units["sample_id"].tolist()
+    CONDITIONS = units["condition"].unique().tolist()
+else:
+    SAMPLES = []
+    CONDITIONS = ["Flight", "Ground"]
+
+# Define rule order for proper execution
+rule all:
+    input:
+        # Data download and QC
+        "results/download/manifest.csv",
+        "results/qc/multiqc_report.html",
+        
+        # Quantification
+        expand("results/salmon/{sample}/quant.sf", sample=SAMPLES) if SAMPLES else [],
+        
+        # Differential expression
+        "results/deseq2/de_full.csv",
+        "results/deseq2/deg_sig.csv",
+        "results/deseq2/ranked.rnk",
+        
+        # Pathway analysis
+        "results/gsea/fgsea_results.csv",
+        "results/gsea/enrichment_plots.png",
+        
+        # Network analysis
+        "results/network/network_stats.csv",
+        "results/network/hub_genes.csv",
+        "results/network/network.png",
+        
+        # Drug repurposing
+        "results/connectivity/ilincs_results.csv",
+        "results/connectivity/meta_connectivity.csv",
+        
+        # Target analysis
+        "results/targets/drugbank_targets.csv",
+        "results/targets/target_overlap.csv",
+        
+        # ADMET prediction
+        "results/admet/admet_scores.csv",
+        
+        # Final prioritization
+        "results/prioritization/ranked_hits.csv",
+        "results/prioritization/top_compounds.json",
+        
+        # Novelty check
+        "results/literature/novelty_analysis.json",
+        "results/literature/citations.bib",
+        
+        # Reports
+        "reports/Report.html",
+        "reports/Report.pdf",
+        "reports/abstract_ASGSR.md",
+        
+        # Validation
+        "results/validation/pipeline_validation.json"
+
+# =====================================
+# Data Download and Preprocessing
+# =====================================
+
+rule download_genelab_data:
+    output:
+        manifest="results/download/manifest.csv",
+        units="workflow/units.tsv"
+    log:
+        "logs/download/genelab_download.log"
+    conda:
+        "../envs/rnaseq.yml"
+    script:
+        "../scripts/python/fetch_genelab.py"
+
+rule download_reference:
+    output:
+        transcriptome="data/reference/transcriptome.fa.gz",
+        gtf="data/reference/annotation.gtf.gz"
+    log:
+        "logs/reference/download_reference.log"
+    params:
+        transcriptome_url=config["transcriptome_url"],
+        gtf_url=config["gtf_url"]
+    conda:
+        "../envs/rnaseq.yml"
+    shell:
+        """
+        mkdir -p data/reference
+        wget -O {output.transcriptome} {params.transcriptome_url} 2> {log}
+        wget -O {output.gtf} {params.gtf_url} 2>> {log}
+        """
+
+rule build_salmon_index:
+    input:
+        transcriptome="data/reference/transcriptome.fa.gz"
+    output:
+        index=directory("data/reference/salmon_index")
+    log:
+        "logs/reference/salmon_index.log"
+    params:
+        extra=" ".join(config["salmon"]["index_params"])
+    threads: config["salmon"]["threads"]
+    conda:
+        "../envs/rnaseq.yml"
+    shell:
+        """
+        salmon index -t {input.transcriptome} -i {output.index} \
+            -p {threads} {params.extra} 2> {log}
+        """
+
+# =====================================
+# Quality Control and Trimming
+# =====================================
+
+rule fastp_trim:
+    input:
+        r1="data/raw/GLDS-608/{sample}_1.fastq.gz",
+        r2="data/raw/GLDS-608/{sample}_2.fastq.gz"
+    output:
+        r1="data/processed/{sample}_1.fastq.gz",
+        r2="data/processed/{sample}_2.fastq.gz",
+        html="results/qc/{sample}_fastp.html",
+        json="results/qc/{sample}_fastp.json"
+    log:
+        "logs/qc/{sample}_fastp.log"
+    params:
+        min_len=config["qc"]["min_length"],
+        qual=config["qc"]["min_quality"]
+    threads: 4
+    conda:
+        "../envs/rnaseq.yml"
+    shell:
+        """
+        fastp -i {input.r1} -I {input.r2} \
+              -o {output.r1} -O {output.r2} \
+              -h {output.html} -j {output.json} \
+              -q {params.qual} -l {params.min_len} \
+              --detect_adapter_for_pe \
+              --thread {threads} 2> {log}
+        """
+
+rule fastqc:
+    input:
+        r1="data/processed/{sample}_1.fastq.gz",
+        r2="data/processed/{sample}_2.fastq.gz"
+    output:
+        r1_html="results/qc/{sample}_1_fastqc.html",
+        r2_html="results/qc/{sample}_2_fastqc.html",
+        r1_zip="results/qc/{sample}_1_fastqc.zip",
+        r2_zip="results/qc/{sample}_2_fastqc.zip"
+    log:
+        "logs/qc/{sample}_fastqc.log"
+    params:
+        outdir="results/qc"
+    threads: 2
+    conda:
+        "../envs/rnaseq.yml"
+    shell:
+        """
+        fastqc {input.r1} {input.r2} -o {params.outdir} -t {threads} 2> {log}
+        """
+
+rule multiqc:
+    input:
+        fastp=expand("results/qc/{sample}_fastp.json", sample=SAMPLES) if SAMPLES else [],
+        fastqc=expand("results/qc/{sample}_{read}_fastqc.zip", sample=SAMPLES, read=[1,2]) if SAMPLES else []
+    output:
+        "results/qc/multiqc_report.html"
+    log:
+        "logs/qc/multiqc.log"
+    params:
+        indir="results/qc",
+        outdir="results/qc"
+    conda:
+        "../envs/rnaseq.yml"
+    shell:
+        """
+        multiqc {params.indir} -o {params.outdir} -f 2> {log}
+        """
+
+rule qc_validation:
+    input:
+        multiqc="results/qc/multiqc_report.html",
+        fastp=expand("results/qc/{sample}_fastp.json", sample=SAMPLES) if SAMPLES else []
+    output:
+        "results/qc/qc_validation.json"
+    log:
+        "logs/qc/qc_validation.log"
+    conda:
+        "../envs/rstats.yml"
+    script:
+        "../scripts/r/qc_multiqc.R"
+
+# =====================================
+# Quantification
+# =====================================
+
+rule salmon_quant:
+    input:
+        r1="data/processed/{sample}_1.fastq.gz",
+        r2="data/processed/{sample}_2.fastq.gz",
+        index="data/reference/salmon_index"
+    output:
+        quant="results/salmon/{sample}/quant.sf",
+        lib="results/salmon/{sample}/lib_format_counts.json"
+    log:
+        "logs/salmon/{sample}_quant.log"
+    params:
+        outdir="results/salmon/{sample}",
+        extra=" ".join(config["salmon"]["quant_params"]),
+        bootstrap=config["salmon"]["bootstrap_samples"]
+    threads: config["salmon"]["threads"]
+    conda:
+        "../envs/rnaseq.yml"
+    shell:
+        """
+        salmon quant -i {input.index} -l A \
+                     -1 {input.r1} -2 {input.r2} \
+                     -p {threads} -o {params.outdir} \
+                     --numBootstraps {params.bootstrap} \
+                     {params.extra} 2> {log}
+        """
+
+# =====================================
+# Differential Expression Analysis
+# =====================================
+
+rule tximport_deseq2:
+    input:
+        quants=expand("results/salmon/{sample}/quant.sf", sample=SAMPLES) if SAMPLES else [],
+        units="workflow/units.tsv",
+        gtf="data/reference/annotation.gtf.gz"
+    output:
+        counts="results/deseq2/counts_matrix.csv",
+        tpm="results/deseq2/tpm_matrix.csv",
+        dds="results/deseq2/dds_object.rds",
+        de_full="results/deseq2/de_full.csv",
+        deg_sig="results/deseq2/deg_sig.csv",
+        ranked="results/deseq2/ranked.rnk",
+        volcano="results/deseq2/volcano_plot.png",
+        pca="results/deseq2/pca_plot.png",
+        ma="results/deseq2/ma_plot.png"
+    log:
+        "logs/deseq2/analysis.log"
+    params:
+        padj_thresh=config["deseq2"]["padj_threshold"],
+        lfc_thresh=config["deseq2"]["log2fc_threshold"],
+        design=config["deseq2"]["design_formula"]
+    conda:
+        "../envs/rstats.yml"
+    script:
+        "../scripts/r/deseq2_analysis.R"
+
+rule build_signatures:
+    input:
+        de_full="results/deseq2/de_full.csv",
+        deg_sig="results/deseq2/deg_sig.csv"
+    output:
+        up_genes="results/signatures/up_genes_top100.txt",
+        down_genes="results/signatures/down_genes_top100.txt",
+        up_gmt="results/signatures/up_signatures.gmt",
+        down_gmt="results/signatures/down_signatures.gmt",
+        ranked_gct="results/signatures/ranked_expression.gct"
+    log:
+        "logs/signatures/build_signatures.log"
+    conda:
+        "../envs/rstats.yml"
+    script:
+        "../scripts/r/build_signatures.R"
+
+# =====================================
+# Pathway Enrichment Analysis
+# =====================================
+
+rule download_pathways:
+    output:
+        reactome="data/reference/reactome_pathways.gmt",
+        go_bp="data/reference/go_bp_pathways.gmt",
+        hallmarks="data/reference/hallmark_pathways.gmt"
+    log:
+        "logs/pathways/download_pathways.log"
+    params:
+        reactome_url=config["pathways"]["reactome_url"],
+        go_url=config["pathways"]["go_url"],
+        hallmark_url=config["pathways"]["hallmark_url"]
+    conda:
+        "../envs/rnaseq.yml"
+    shell:
+        """
+        mkdir -p data/reference
+        
+        # Download Reactome
+        wget -O temp_reactome.zip {params.reactome_url}
+        unzip -p temp_reactome.zip > {output.reactome}
+        rm temp_reactome.zip
+        
+        # Download GO BP
+        wget -O {output.go_bp} {params.go_url}
+        
+        # Download Hallmarks
+        wget -O {output.hallmarks} {params.hallmark_url}
+        
+        2> {log}
+        """
+
+rule gsea_fgsea:
+    input:
+        ranked="results/deseq2/ranked.rnk",
+        reactome="data/reference/reactome_pathways.gmt",
+        go_bp="data/reference/go_bp_pathways.gmt",
+        hallmarks="data/reference/hallmark_pathways.gmt"
+    output:
+        results="results/gsea/fgsea_results.csv",
+        enrichment_plots="results/gsea/enrichment_plots.png",
+        pathway_heatmap="results/gsea/pathway_heatmap.png",
+        summary="results/gsea/gsea_summary.json"
+    log:
+        "logs/gsea/fgsea.log"
+    params:
+        min_size=config["gsea"]["min_gene_set_size"],
+        max_size=config["gsea"]["max_gene_set_size"],
+        nperm=config["gsea"]["permutations"]
+    conda:
+        "../envs/rstats.yml"
+    script:
+        "../scripts/r/gsea_fgsea.R"
+
+# =====================================
+# Network Analysis
+# =====================================
+
+rule string_network:
+    input:
+        deg_sig="results/deseq2/deg_sig.csv"
+    output:
+        network="results/network/string_network.tsv",
+        nodes="results/network/network_nodes.csv",
+        edges="results/network/network_edges.csv",
+        stats="results/network/network_stats.csv",
+        hub_genes="results/network/hub_genes.csv",
+        network_plot="results/network/network.png",
+        centrality_plot="results/network/centrality_distribution.png"
+    log:
+        "logs/network/string_analysis.log"
+    params:
+        confidence=config["network"]["string_confidence"],
+        species=config["network"]["string_species"],
+        hub_percentile=config["network"]["hub_threshold_percentile"]
+    conda:
+        "../envs/rstats.yml"
+    script:
+        "../scripts/r/string_cytoscape.R"
+
+# =====================================
+# Drug Connectivity Analysis
+# =====================================
+
+rule ilincs_query:
+    input:
+        up_genes="results/signatures/up_genes_top100.txt",
+        down_genes="results/signatures/down_genes_top100.txt",
+        ranked="results/deseq2/ranked.rnk"
+    output:
+        raw_results="results/connectivity/ilincs_raw.json",
+        processed="results/connectivity/ilincs_results.csv",
+        meta_conn="results/connectivity/meta_connectivity.csv",
+        permutation_results="results/connectivity/permutation_fdr.csv"
+    log:
+        "logs/connectivity/ilincs_query.log"
+    params:
+        api_base=config["ilincs"]["api_base"],
+        max_results=config["ilincs"]["max_results"],
+        threshold=config["ilincs"]["connectivity_threshold"]
+    conda:
+        "../envs/rnaseq.yml"
+    script:
+        "../scripts/python/run_ilincs_query.py"
+
+# =====================================
+# Target Evidence Analysis
+# =====================================
+
+rule drugbank_targets:
+    input:
+        drugbank_xml=config["drugbank"]["xml_path"],
+        compounds="results/connectivity/ilincs_results.csv"
+    output:
+        targets="results/targets/drugbank_targets.csv",
+        target_overlap="results/targets/target_overlap.csv",
+        target_network="results/targets/target_network.png"
+    log:
+        "logs/targets/drugbank_parse.log"
+    conda:
+        "../envs/rnaseq.yml"
+    script:
+        "../scripts/python/drugbank_parse.py"
+
+# =====================================
+# ADMET Prediction
+# =====================================
+
+rule admet_prediction:
+    input:
+        compounds="results/connectivity/ilincs_results.csv"
+    output:
+        admet_scores="results/admet/admet_scores.csv",
+        admet_summary="results/admet/admet_summary.json",
+        admet_plots="results/admet/admet_distribution.png"
+    log:
+        "logs/admet/admet_prediction.log"
+    params:
+        provider=config["admet"]["provider"],
+        api_base=config["admet"]["api_base"],
+        batch_size=config["admet"]["batch_size"]
+    conda:
+        "../envs/rnaseq.yml"
+    script:
+        "../scripts/python/admet_batch.py"
+
+# =====================================
+# Multi-criteria Prioritization
+# =====================================
+
+rule prioritization:
+    input:
+        connectivity="results/connectivity/meta_connectivity.csv",
+        targets="results/targets/target_overlap.csv",
+        network="results/network/hub_genes.csv",
+        admet="results/admet/admet_scores.csv",
+        gsea="results/gsea/fgsea_results.csv"
+    output:
+        ranked_hits="results/prioritization/ranked_hits.csv",
+        top_compounds="results/prioritization/top_compounds.json",
+        prioritization_plot="results/prioritization/prioritization_matrix.png",
+        radar_plots="results/prioritization/radar_plots.png"
+    log:
+        "logs/prioritization/prioritization.log"
+    params:
+        weights=config["prioritization"],
+        min_score=config["prioritization"]["min_composite_score"]
+    conda:
+        "../envs/rstats.yml"
+    script:
+        "../scripts/r/prioritization.R"
+
+# =====================================
+# Literature Novelty Analysis
+# =====================================
+
+rule novelty_check:
+    output:
+        novelty_analysis="results/literature/novelty_analysis.json",
+        citations="results/literature/citations.bib",
+        literature_summary="results/literature/literature_summary.md"
+    log:
+        "logs/literature/novelty_check.log"
+    params:
+        search_terms=config["literature"]["scholar_terms"],
+        pubmed_api=config["literature"]["pubmed_api"],
+        max_results=config["literature"]["max_results"]
+    conda:
+        "../envs/rnaseq.yml"
+    script:
+        "../scripts/python/novelty_checker.py"
+
+# =====================================
+# Reporting
+# =====================================
+
+rule quarto_report:
+    input:
+        de_results="results/deseq2/de_full.csv",
+        gsea_results="results/gsea/fgsea_results.csv",
+        network_stats="results/network/network_stats.csv",
+        prioritization="results/prioritization/ranked_hits.csv",
+        novelty="results/literature/novelty_analysis.json",
+        citations="results/literature/citations.bib",
+        
+        # All figures
+        volcano="results/deseq2/volcano_plot.png",
+        pca="results/deseq2/pca_plot.png",
+        pathway_heatmap="results/gsea/pathway_heatmap.png",
+        network_plot="results/network/network.png",
+        prioritization_plot="results/prioritization/prioritization_matrix.png"
+    output:
+        html="reports/Report.html",
+        pdf="reports/Report.pdf",
+        abstract="reports/abstract_ASGSR.md"
+    log:
+        "logs/reports/quarto_render.log"
+    conda:
+        "../envs/rstats.yml"
+    shell:
+        """
+        cd notebooks
+        quarto render Report.qmd --to html --output-dir ../reports 2> ../{log}
+        quarto render Report.qmd --to pdf --output-dir ../reports 2>> ../{log}
+        
+        # Extract abstract
+        python ../scripts/python/extract_abstract.py Report.qmd ../reports/abstract_ASGSR.md 2>> ../{log}
+        """
+
+# =====================================
+# Validation and QA
+# =====================================
+
+rule pipeline_validation:
+    input:
+        qc_validation="results/qc/qc_validation.json",
+        de_results="results/deseq2/de_full.csv",
+        gsea_results="results/gsea/fgsea_results.csv",
+        prioritization="results/prioritization/ranked_hits.csv"
+    output:
+        validation="results/validation/pipeline_validation.json",
+        checksums="results/validation/file_checksums.md5",
+        provenance="results/validation/provenance.json"
+    log:
+        "logs/validation/pipeline_validation.log"
+    conda:
+        "../envs/rnaseq.yml"
+    script:
+        "../scripts/python/pipeline_validation.py"
+
+# =====================================
+# Cleanup Rules
+# =====================================
+
+rule clean:
+    shell:
+        """
+        rm -rf results/temp
+        rm -rf logs/*.tmp
+        find results -name "*.tmp" -delete
+        """
+
+rule clean_all:
+    shell:
+        """
+        rm -rf results
+        rm -rf reports
+        rm -rf data/processed
+        rm -rf temp
+        rm -rf logs
+        rm -rf .snakemake
+        """

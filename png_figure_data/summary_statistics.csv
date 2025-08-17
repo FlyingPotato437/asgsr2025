@@ -1,0 +1,2 @@
+total_genes,significant_genes,upregulated,downregulated,not_significant,percent_significant,min_log2fc,max_log2fc,min_padj,max_padj
+17370,9765,4741,5024,7605,56.21761658031088,-12.318072804075,8.27652823511758,4.1903582479020795e-270,0.999812373770137

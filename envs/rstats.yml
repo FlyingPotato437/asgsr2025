@@ -1,0 +1,158 @@
+name: rstats
+channels:
+  - conda-forge
+  - bioconda
+  - r
+  - defaults
+dependencies:
+  # R Base
+  - r-base=4.3.1
+  - r-essentials=4.3
+  
+  # Core R packages
+  - r-devtools=2.4.5
+  - r-remotes=2.4.2
+  - r-biocmanager=1.30.22
+  
+  # Data manipulation
+  - r-tidyverse=2.0.0
+  - r-data.table=1.14.8
+  - r-dplyr=1.1.2
+  - r-readr=2.1.4
+  - r-readxl=1.4.3
+  - r-writexl=1.4.2
+  - r-janitor=2.2.0
+  - r-glue=1.6.2
+  
+  # Statistical analysis
+  - r-car=3.1_2
+  - r-emmeans=1.8.7
+  - r-lme4=1.1_34
+  - r-nlme=3.1_163
+  - r-survival=3.5_5
+  - r-survminer=0.4.9
+  
+  # Visualization
+  - r-ggplot2=3.4.2
+  - r-ggrepel=0.9.3
+  - r-ggpubr=0.6.0
+  - r-pheatmap=1.0.12
+  - r-complexheatmap=2.16.0
+  - r-rcolorbrewer=1.1_3
+  - r-viridis=0.6.4
+  - r-patchwork=1.1.3
+  - r-cowplot=1.1.1
+  - r-ggsci=3.0.0
+  
+  # Bioconductor Core
+  - bioconductor-biobase=2.60.0
+  - bioconductor-biocgenerics=0.46.0
+  - bioconductor-s4vectors=0.38.1
+  - bioconductor-iranges=2.34.1
+  - bioconductor-genomicranges=1.52.0
+  - bioconductor-summarizedexperiment=1.30.2
+  - bioconductor-biostrings=2.68.1
+  - bioconductor-genomicfeatures=1.52.1
+  
+  # RNA-seq Analysis
+  - bioconductor-deseq2=1.40.2
+  - bioconductor-edger=3.42.4
+  - bioconductor-limma=3.56.2
+  - bioconductor-tximport=1.28.0
+  - bioconductor-tximeta=1.18.3
+  - bioconductor-apeglm=1.22.1
+  - bioconductor-ashr=2.2_54
+  - bioconductor-ihw=1.28.0
+  - bioconductor-sva=3.48.0
+  
+  # Pathway & Enrichment Analysis
+  - bioconductor-fgsea=1.26.0
+  - bioconductor-gsea=1.70.0
+  - bioconductor-clusterprofiler=4.8.2
+  - bioconductor-reactomepa=1.44.0
+  - bioconductor-dose=3.26.1
+  - bioconductor-enrichplot=1.20.2
+  - bioconductor-pathview=1.40.0
+  - bioconductor-gage=2.50.0
+  - bioconductor-gagedata=2.38.0
+  
+  # Annotation
+  - bioconductor-org.hs.eg.db=3.17.0
+  - bioconductor-org.mm.eg.db=3.17.0
+  - bioconductor-org.dm.eg.db=3.17.0
+  - bioconductor-org.ce.eg.db=3.17.0
+  - bioconductor-org.sc.sgd.db=3.17.0
+  - bioconductor-keggrest=1.40.0
+  - bioconductor-biomart=2.56.1
+  - bioconductor-annotationdbi=1.62.2
+  
+  # Network Analysis
+  - r-igraph=1.5.1
+  - r-networkd3=0.4
+  - r-visnetwork=2.1.2
+  - bioconductor-rgraphviz=2.44.0
+  
+  # Cytoscape Integration
+  - bioconductor-rcy3=2.20.1
+  - bioconductor-cytoscaper=1.0.0
+  
+  # Quality Control & Reporting
+  - r-rmarkdown=2.23
+  - r-knitr=1.43
+  - r-dt=0.28
+  - r-plotly=4.10.2
+  - r-htmlwidgets=1.6.2
+  - r-flexdashboard=0.6.2
+  
+  # Parallel processing
+  - bioconductor-biocparallel=1.34.2
+  - r-doparallel=1.0.17
+  - r-foreach=1.5.2
+  
+  # Additional Visualization
+  - bioconductor-enhancedvolcano=1.18.0
+  - r-upsetr=1.4.0
+  - r-venndiagram=1.7.3
+  - r-eulerr=7.0.0
+  
+  # String manipulation & formatting
+  - r-stringr=1.5.0
+  - r-scales=1.2.1
+  - r-lubridate=1.9.2
+  
+  # Configuration & logging
+  - r-config=0.3.1
+  - r-logger=0.2.2
+  - r-futile.logger=1.4.3
+  
+  # Database connectivity
+  - r-dbi=1.1.3
+  - r-rsqlite=2.3.1
+  - r-rmysql=0.10.25
+  - r-rpostgresql=0.7_5
+  
+  # HTTP & APIs
+  - r-httr=1.4.6
+  - r-httr2=0.2.3
+  - r-jsonlite=1.8.7
+  - r-xml2=1.3.5
+  - r-rvest=1.0.3
+  
+  # Additional utilities
+  - r-here=1.0.1
+  - r-fs=1.6.3
+  - r-usethis=2.2.2
+  - r-assertthat=0.2.1
+  - r-testthat=3.1.10
+  
+  # Quarto (for reporting)
+  - quarto=1.3.450
+  
+  # MSigDB data
+  - bioconductor-msigdbr=7.5.1
+  
+  # Additional statistical packages
+  - r-broom=1.0.5
+  - r-broom.mixed=0.2.9.4
+  - r-modelr=0.1.11
+  - r-corrplot=0.92

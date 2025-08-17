@@ -1,0 +1,157 @@
+MIT License
+
+Copyright (c) 2024 Spaceflight Drug Repurposing Pipeline Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+
+THIRD-PARTY SOFTWARE LICENSES
+
+This software incorporates or depends upon the following third-party components:
+
+1. NASA GeneLab Data
+   - Source: https://genelab.nasa.gov/
+   - License: NASA Open Data Policy
+   - Usage: Publicly available spaceflight transcriptomic datasets
+
+2. BioConductor Packages (R)
+   - Source: https://bioconductor.org/
+   - License: Artistic License 2.0
+   - Packages: DESeq2, fgsea, biomaRt, org.Hs.eg.db, STRINGdb
+
+3. Python Scientific Libraries
+   - NumPy, SciPy, Pandas: BSD License
+   - Matplotlib, Seaborn: BSD-style License
+   - Scikit-learn: BSD License
+   - Requests: Apache License 2.0
+
+4. STRING Database
+   - Source: https://string-db.org/
+   - License: Creative Commons Attribution 4.0 International License
+   - Usage: Protein-protein interaction data
+
+5. MSigDB (Molecular Signatures Database)
+   - Source: https://www.gsea-msigdb.org/gsea/msigdb/
+   - License: Creative Commons Attribution 4.0 International License
+   - Usage: Gene set collections for pathway analysis
+
+6. DrugBank Database (Optional)
+   - Source: https://go.drugbank.com/
+   - License: DrugBank Academic License
+   - Note: Requires separate registration and agreement to terms
+
+7. iLINCS Platform
+   - Source: https://www.ilincs.org/
+   - License: Academic use permitted
+   - Usage: Connectivity mapping and drug-gene interaction data
+
+8. NCBI E-utilities
+   - Source: https://www.ncbi.nlm.nih.gov/books/NBK25497/
+   - License: Public Domain
+   - Usage: Literature search and sequence data access
+
+================================================================================
+
+DATA USE AGREEMENTS
+
+When using this pipeline, users must comply with the terms of service and
+data use agreements of the following resources:
+
+1. NASA GeneLab Repository
+   - Data is publicly available under NASA's Open Data Policy
+   - Proper attribution required in publications
+   - URL: https://genelab.nasa.gov/about/data-policy
+
+2. STRING Database
+   - Academic use permitted under CC BY 4.0 license
+   - Commercial use requires separate licensing
+   - URL: https://string-db.org/cgi/access?footer_active_subpage=licensing
+
+3. MSigDB Collections
+   - Academic use permitted under CC BY 4.0 license
+   - Registration required for download
+   - URL: https://www.gsea-msigdb.org/gsea/msigdb/licensing.jsp
+
+4. DrugBank Database (if used)
+   - Academic license required for full database access
+   - Commercial use requires separate licensing
+   - URL: https://go.drugbank.com/legal/terms_of_use
+
+5. iLINCS Platform
+   - Academic research use permitted
+   - API access may require registration
+   - URL: https://www.ilincs.org/about
+
+================================================================================
+
+CITATION REQUIREMENTS
+
+If you use this pipeline in your research, please cite:
+
+1. This Software:
+   [Your Citation Information Here]
+
+2. Underlying Datasets:
+   - NASA GeneLab: Cite specific datasets used (e.g., GLDS-608)
+   - STRING: Szklarczyk et al., Nucleic Acids Res. 2023
+   - MSigDB: Liberzon et al., Cell Syst. 2015
+
+3. Key Software Components:
+   - DESeq2: Love et al., Genome Biology 2014
+   - fgsea: Korotkevich et al., bioRxiv 2021
+   - Snakemake: Köster & Rahmann, Bioinformatics 2012
+
+================================================================================
+
+DISCLAIMER
+
+This software is provided for research and educational purposes only. The 
+drug repurposing candidates identified through computational analysis require 
+extensive experimental validation and regulatory approval before any clinical 
+application.
+
+The authors and contributors are not responsible for:
+- The accuracy or completeness of third-party data
+- Any decisions made based on pipeline results
+- Compliance with institutional or regulatory requirements
+- Any consequences arising from the use of this software
+
+Users are responsible for:
+- Ensuring compliance with all relevant data use agreements
+- Proper validation of computational predictions
+- Following applicable regulations for drug development
+- Obtaining necessary permissions for commercial use
+
+For questions about licensing or commercial use, please contact:
+[Your Contact Information]
+
+================================================================================
+
+ACKNOWLEDGMENTS
+
+This work was supported by [funding sources]. We thank the NASA GeneLab team,
+the Bioconductor community, and all contributors to open-source scientific
+software that made this pipeline possible.
+
+Special thanks to:
+- NASA GeneLab for providing open access to spaceflight omics data
+- The STRING consortium for protein interaction data
+- The Broad Institute for MSigDB gene set collections
+- The R/Bioconductor and Python scientific computing communities

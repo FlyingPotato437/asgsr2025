@@ -1,0 +1,468 @@
+# Spaceflight Drug Repurposing Pipeline - Git Ignore File
+
+# =============================================================================
+# Environment and Configuration Files
+# =============================================================================
+
+# Environment variables and API keys
+.env
+.env.local
+.env.production
+.env.staging
+.secrets
+secrets.yaml
+config.local.yaml
+
+# Conda environments
+envs/*/
+.conda/
+.mamba/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.ENV/
+
+# =============================================================================
+# Data Files (Large and Sensitive)
+# =============================================================================
+
+# Raw sequencing data
+data/raw/
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sra
+
+# Reference genomes and annotations
+data/reference/
+*.fa
+*.fa.gz
+*.fasta
+*.fasta.gz
+*.gtf
+*.gtf.gz
+*.gff
+*.gff.gz
+
+# External databases
+data/external/
+drugbank.xml
+drugbank_all.xml
+string_interactions.tsv
+
+# Processed data files
+data/processed/
+*.h5
+*.hdf5
+*.rds
+*.RData
+
+# Results that can be regenerated
+results/
+!results/.gitkeep
+temp/
+tmp/
+
+# =============================================================================
+# Language-Specific Files
+# =============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+*.ipynb
+
+# IPython
+profile_default/
+ipython_config.py
+
+# R
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+.httr-oauth
+*_cache/
+cache/
+
+# R packages
+*.tar.gz
+*.tgz
+renv/
+packrat/
+.Rprofile
+
+# =============================================================================
+# Analysis and Workflow Files
+# =============================================================================
+
+# Snakemake
+.snakemake/
+.snakemake
+*.snakemake.log
+
+# Logs
+logs/
+*.log
+*.out
+*.err
+slurm-*.out
+
+# Temporary workflow files
+work/
+workflow/temp/
+
+# MultiQC
+multiqc_data/
+multiqc_report.html
+
+# =============================================================================
+# IDE and Editor Files
+# =============================================================================
+
+# VSCode
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# RStudio
+.Rproj.user
+*.Rproj
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# PyCharm
+.idea/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# =============================================================================
+# Operating System Files
+# =============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.tmp
+*.temp
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# =============================================================================
+# Documentation and Reports
+# =============================================================================
+
+# Generated documentation
+docs/_build/
+docs/build/
+site/
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.lot
+*.out
+*.toc
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+
+# Quarto
+/.quarto/
+_site/
+_book/
+.quarto
+
+# =============================================================================
+# Container and Deployment Files
+# =============================================================================
+
+# Docker
+Dockerfile.local
+docker-compose.override.yml
+.dockerignore
+
+# Singularity
+*.sif
+*.simg
+
+# Kubernetes
+*.kubeconfig
+
+# =============================================================================
+# Testing and Benchmarking
+# =============================================================================
+
+# Test outputs
+test_results/
+benchmark_results/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Performance profiling
+*.prof
+*.lprof
+*.py.lprof
+
+# =============================================================================
+# Cloud and External Services
+# =============================================================================
+
+# AWS
+.aws/
+*.pem
+
+# Google Cloud
+*.json
+gcloud/
+
+# Azure
+.azure/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# =============================================================================
+# Package Management
+# =============================================================================
+
+# npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn/
+
+# Conda
+.condarc
+.conda/
+.mambarc
+
+# pip
+pip-log.txt
+pip-delete-this-directory.txt
+
+# =============================================================================
+# Backup and Archive Files
+# =============================================================================
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*.save
+*.swp
+*.tmp
+*~
+
+# Archive files
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# =============================================================================
+# Application-Specific Files
+# =============================================================================
+
+# Cytoscape
+*.cys
+*.xgmml
+
+# GSEA
+gsea_home/
+*.gsea/
+
+# Galaxy
+galaxy_outputs/
+
+# =============================================================================
+# Custom Exclusions
+# =============================================================================
+
+# Large result files that should not be versioned
+results/deseq2/*.pdf
+results/gsea/*.pdf
+results/network/*.png
+results/prioritization/*.png
+results/validation/*.png
+
+# Intermediate files
+intermediate/
+scratch/
+
+# External tools
+tools/
+bin/
+software/
+
+# Configuration files with sensitive information
+config.prod.yaml
+config.*.local.yaml
+
+# Dataset-specific files
+GLDS-*/
+OSD-*/
+
+# =============================================================================
+# Keep These Files
+# =============================================================================
+
+# Keep empty directories with .gitkeep
+!.gitkeep
+
+# Keep example/template files
+!*.example
+!*.template
+!*_template.*
+
+# Keep essential configuration
+!workflow/config.yaml
+!envs/*.yml
+
+# Keep documentation
+!docs/*.md
+!*.md
+!*.rst
+
+# Keep test data (if small)
+!tests/data/*.csv
+!tests/data/*.json
+!tests/data/*.tsv
+
+# =============================================================================
+# Notes
+# =============================================================================
+
+# This .gitignore is designed for the Spaceflight Drug Repurposing Pipeline
+# 
+# Key principles:
+# 1. Never commit sensitive data (API keys, credentials)
+# 2. Exclude large data files that can be regenerated
+# 3. Keep essential configuration and code files
+# 4. Allow regeneration of all results from code + configuration
+# 
+# To track large files with Git LFS (if needed):
+# git lfs track "*.fastq.gz"
+# git add .gitattributes
+# 
+# To force-add an ignored file:
+# git add -f filename
+# 
+# To check what files are being ignored:
+# git status --ignored

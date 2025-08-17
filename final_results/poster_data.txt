@@ -1,0 +1,46 @@
+SPACEFLIGHT DRUG REPURPOSING: POSTER DATA
+============================================================
+
+STUDY INFORMATION:
+Dataset: GLDS-608 (NASA GeneLab)
+Cell type: Human aortic smooth muscle cells
+Experimental design: 3-day spaceflight vs ground control
+Sample size: n=6 (3 flight, 3 ground)
+
+DIFFERENTIAL EXPRESSION RESULTS:
+Total genes analyzed: 17,370
+Significantly changed: 9,765 (56.2%)
+Upregulated in spaceflight: 4,741
+Downregulated in spaceflight: 5,024
+
+KEY GENE ANALYSIS:
+ACTA2   :  -1.03 ✓ *** (Smooth muscle actin)
+MYH11   :  -1.83 ✓  (Myosin heavy chain)
+STAT3   :   0.48 ✓ *** (Signal transducer)
+HIF1A   :  -1.33 ✗ *** (Hypoxia factor)
+EDN1    :  -3.30 ✗ *** (Endothelin-1)
+NFKB1   :  -0.66 ✗ *** (NF-kappa-B)
+
+FDA DRUG CANDIDATES:
+Total FDA drugs tested: 5
+Significant candidates: 0
+
+Top candidates:
+1. Sildenafil 
+   Mechanism: PDE5 inhibitor
+   Connectivity: -0.239
+   P-value (adj): 7.27e-01
+   Rationale: Could enhance vascular responsiveness
+
+2. Losartan 
+   Mechanism: Angiotensin receptor blocker
+   Connectivity: -0.161
+   P-value (adj): 7.27e-01
+   Rationale: Could counteract VSMC dedifferentiation
+
+3. Metformin 
+   Mechanism: AMPK activator
+   Connectivity: -0.124
+   P-value (adj): 7.27e-01
+   Rationale: Could restore cellular metabolism
+

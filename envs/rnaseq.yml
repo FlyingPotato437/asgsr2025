@@ -1,0 +1,91 @@
+name: rnaseq
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # Core Python
+  - python=3.10.12
+  - pip=23.2.1
+  
+  # Bioinformatics Tools
+  - snakemake=7.32.4
+  - salmon=1.10.1
+  - star=2.7.10b
+  - fastp=0.23.4
+  - fastqc=0.12.1
+  - multiqc=1.15
+  - pigz=2.8
+  - samtools=1.18
+  - bedtools=2.31.0
+  
+  # Data Processing
+  - pandas=2.0.3
+  - numpy=1.24.3
+  - scipy=1.11.1
+  - h5py=3.9.0
+  - pyarrow=12.0.1
+  - openpyxl=3.1.2
+  
+  # Networking & APIs
+  - requests=2.31.0
+  - urllib3=2.0.4
+  - beautifulsoup4=4.12.2
+  - lxml=4.9.3
+  - tenacity=8.2.3
+  
+  # Bioinformatics Python
+  - biopython=1.81
+  - pysam=0.21.0
+  - pybedtools=0.9.1
+  - bioframe=0.5.1
+  
+  # Drug Discovery
+  - rdkit=2023.03.2
+  - chembl-webresource-client=0.10.8
+  - pubchempy=1.0.4
+  
+  # Database & Storage
+  - sqlalchemy=2.0.19
+  - sqlite=3.42.0
+  - pymongo=4.5.0
+  
+  # Utilities
+  - tqdm=4.65.0
+  - python-dotenv=1.0.0
+  - pyyaml=6.0.1
+  - click=8.1.7
+  - colorlog=6.7.0
+  
+  # Testing
+  - pytest=7.4.0
+  - pytest-cov=4.1.0
+  - pytest-mock=3.11.1
+  
+  # Parallel Processing
+  - joblib=1.3.2
+  - dask=2023.8.1
+  
+  # Visualization (minimal for pipeline)
+  - matplotlib-base=3.7.2
+  - seaborn-base=0.12.2
+  
+  # Statistical
+  - statsmodels=0.14.0
+  - scikit-learn=1.3.0
+  
+  # Security & Cryptography
+  - cryptography=41.0.3
+  - certifi=2023.7.22
+  
+  # Additional pip packages
+  - pip:
+    - pydeseq2==0.3.5
+    - gseapy==1.0.6
+    - mygene==3.2.2
+    - bioservices==1.11.2
+    - aspera-cli==4.14.0
+    - sra-tools==3.0.7
+    - entrez-direct==16.2
+    - great-expectations==0.17.12
+    - pandera==0.17.2
